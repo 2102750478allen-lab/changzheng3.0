@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: hsl(222.2 84% 4.9%);
+  --color-foreground: hsl(210 40% 98%);
+  --color-primary: hsl(0 84% 60%);
+  --color-primary-foreground: hsl(0 0% 100%);
+  --color-muted: hsl(217.2 32.6% 17.5%);
+  --color-muted-foreground: hsl(215 20.2% 65.1%);
+  --color-border: hsl(217.2 32.6% 17.5%);
+  --color-card: hsl(222.2 84% 4.9%);
+  --color-card-foreground: hsl(210 40% 98%);
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  overflow: hidden;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.map-container {
+  perspective: 1500px;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.map-plane {
+  width: 180vw;
+  height: 180vh;
+  position: absolute;
+  transform: rotateX(55deg) rotateZ(30deg);
+  transform-style: preserve-3d;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 2px, transparent 2px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 2px, transparent 2px);
+  background-size: 80px 80px;
+  box-shadow: inset 0 0 300px rgba(0, 0, 0, 0.9);
+}
+
+.map-node {
+  transform: translate(-50%, -50%) rotateZ(-30deg) rotateX(-55deg);
+  position: absolute;
+  transform-origin: center bottom;
+}
+
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
